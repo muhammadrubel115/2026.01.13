@@ -1,0 +1,715 @@
+pielamengine/
+├── manage.py
+├── pyproject.toml
+├── Makefile
+├── .env
+├── .env.example
+├── .gitignore
+├── README.md
+├── Dockerfile
+├── docker-compose.yml
+├── docker-compose.prod.yml
+├── .dockerignore
+│
+├── .github/
+│   └── workflows/
+│       ├── ci.yml
+│       ├── deploy.yml
+│       ├── security-scan.yml
+│       └── code-quality.yml
+│
+├── requirements/
+│   ├── base.txt
+│   ├── dev.txt
+│   ├── prod.txt
+│   └── test.txt
+│
+├── pielam/                         # Django Core
+│   ├── __init__.py
+│   ├── asgi.py
+│   ├── wsgi.py
+│   ├── urls.py
+│   └── settings/
+│       ├── __init__.py
+│       ├── base.py
+│       ├── dev.py
+│       ├── prod.py
+│       ├── test.py
+│       ├── security.py
+│       ├── database.py              # 🚀 DB sharding, read replicas
+│       ├── database_routing.py      # 🚀 Multi-DB routing strategy
+│       ├── database_sharding.py     # 🚀 Sharding logic by user_id
+│       ├── auth.py
+│       ├── cache.py                 # 🚀 Multi-layer caching config
+│       ├── celery.py
+│       ├── redis.py                 # 🚀 Redis cluster config
+│       ├── logging.py
+│       ├── storage.py               # 🚀 CDN, object storage
+│       ├── email.py
+│       └── third_party.py
+│
+├── apps/
+│   ├── __init__.py
+│   │
+│   ├── megamind/                   # 🔑 PERSONAL IDENTITY ENGINE - Optimized for Scale
+│   │   ├── __init__.py
+│   │   ├── apps.py
+│   │   ├── models/
+│   │   │   ├── __init__.py
+│   │   │   # ——— AUTHENTICATION MODELS (Optimized with indexes) ———
+│   │   │   ├── users.py                    # 🚀 Partitioned by user_id, indexed email/phone
+│   │   │   ├── identity.py                 # 🚀 Sharded, UUID primary keys
+│   │   │   ├── tokens.py                   # 🚀 Time-series partitioned, TTL indexes
+│   │   │   ├── sessions.py                 # 🚀 Redis-backed, DB write-behind
+│   │   │   ├── auth_attempts.py            # 🚀 Time-series, auto-archival
+│   │   │   ├── mfa.py                      # 🚀 Indexed by user_id + device
+│   │   │   ├── oauth_connections.py        # 🚀 Composite indexes
+│   │   │   ├── api_keys.py                 # 🚀 Hash-indexed keys
+│   │   │   ├── consent.py                  # 🚀 Partitioned by date
+│   │   │   ├── recovery.py                 # 🚀 Expire old records via TTL
+│   │   │   ├── auth_policies.py            # 🚀 Cached globally
+│   │   │   ├── trusted_devices.py          # 🚀 Bloom filter for quick checks
+│   │   │   ├── security_questions.py       # 🚀 Encrypted at rest
+│   │   │   # ——— IDENTITY PROFILE MODELS (Denormalized for reads) ———
+│   │   │   ├── profile_names.py            # 🚀 Full-text search indexes
+│   │   │   ├── profile_address.py          # 🚀 Geo-spatial indexes
+│   │   │   ├── profile_contacts.py         # 🚀 Unique constraints, fast lookup
+│   │   │   ├── profile_documents.py        # 🚀 Blob storage refs, not inline
+│   │   │   ├── profile_biometrics.py       # 🚀 Hash-based matching
+│   │   │   ├── profile_attributes.py       # 🚀 JSONB for flexibility
+│   │   │   ├── profile_relationships.py    # 🚀 Graph DB integration
+│   │   │   # ——— DEVICE & CONTEXT MODELS (Hot data in cache) ———
+│   │   │   ├── profile_device.py           # 🚀 Redis cache-first
+│   │   │   ├── device_fingerprints.py      # 🚀 Probabilistic data structures
+│   │   │   ├── geo_locations.py            # 🚀 Time-series, spatial indexes
+│   │   │   # ——— DISCOVERY & INDEXING MODELS (Search engine backed) ———
+│   │   │   ├── profile_engine.py           # 🚀 Elasticsearch primary
+│   │   │   ├── profile_discovery_engine.py # 🚀 Event-sourced
+│   │   │   ├── data_sources.py             # 🚀 Async processing queue
+│   │   │   ├── identity_graph.py           # 🚀 Neo4j/graph DB
+│   │   │   ├── search_indexes.py           # 🚀 Elasticsearch/Algolia
+│   │   │   # ——— AUDIT & COMPLIANCE MODELS (Write-optimized) ———
+│   │   │   ├── audit.py                    # 🚀 Append-only, partitioned by month
+│   │   │   ├── data_retention.py           # 🚀 Policy-driven archival
+│   │   │   ├── privacy_settings.py         # 🚀 Cached per user
+│   │   │   ├── data_export.py              # 🚀 Async job queue
+│   │   │   ├── deletion_requests.py        # 🚀 Soft delete, scheduled purge
+│   │   │   # ——— AGGREGATE MODELS (Materialized views) ———
+│   │   │   ├── identity_aggregate.py       # 🚀 Materialized view, hourly refresh
+│   │   │   ├── profile_aggregate.py        # 🚀 Denormalized for 1-query reads
+│   │   │   ├── preferences_aggregate.py    # 🚀 Redis cache, DB fallback
+│   │   │   ├── indexes_aggregate.py        # 🚀 Pre-computed, scheduled updates
+│   │   │   ├── insights_aggregate.py       # 🚀 ClickHouse/OLAP storage
+│   │   │   ├── notifications_aggregate.py  # 🚀 Redis sorted sets
+│   │   │   ├── security_aggregate.py       # 🚀 Real-time stream processing
+│   │   │   └── audit_log_aggregate.py      # 🚀 Time-series rollups
+│   │   ├── serializers/
+│   │   │   ├── __init__.py
+│   │   │   # 🚀 Optimized serializers with select_related/prefetch_related hints
+│   │   │   ├── users.py
+│   │   │   ├── identity.py
+│   │   │   ├── tokens.py
+│   │   │   ├── sessions.py
+│   │   │   ├── auth_attempts.py
+│   │   │   ├── mfa.py
+│   │   │   ├── oauth_connections.py
+│   │   │   ├── api_keys.py
+│   │   │   ├── consent.py
+│   │   │   ├── recovery.py
+│   │   │   ├── auth_policies.py
+│   │   │   ├── trusted_devices.py
+│   │   │   ├── security_questions.py
+│   │   │   ├── profile_names.py
+│   │   │   ├── profile_address.py
+│   │   │   ├── profile_contacts.py
+│   │   │   ├── profile_documents.py
+│   │   │   ├── profile_biometrics.py
+│   │   │   ├── profile_attributes.py
+│   │   │   ├── profile_relationships.py
+│   │   │   ├── profile_device.py
+│   │   │   ├── device_fingerprints.py
+│   │   │   ├── geo_locations.py
+│   │   │   ├── profile_engine.py
+│   │   │   ├── profile_discovery_engine.py
+│   │   │   ├── data_sources.py
+│   │   │   ├── identity_graph.py
+│   │   │   ├── search_indexes.py
+│   │   │   ├── audit.py
+│   │   │   ├── data_retention.py
+│   │   │   ├── privacy_settings.py
+│   │   │   ├── data_export.py
+│   │   │   ├── deletion_requests.py
+│   │   │   ├── identity_aggregate.py
+│   │   │   ├── profile_aggregate.py
+│   │   │   ├── preferences_aggregate.py
+│   │   │   ├── indexes_aggregate.py
+│   │   │   ├── insights_aggregate.py
+│   │   │   ├── notifications_aggregate.py
+│   │   │   ├── security_aggregate.py
+│   │   │   └── audit_log_aggregate.py
+│   │   ├── services/
+│   │   │   ├── __init__.py
+│   │   │   # ——— AUTHENTICATION SERVICES (Cache-aware) ———
+│   │   │   ├── user_service.py              # 🚀 Cache user objects (1hr TTL)
+│   │   │   ├── auth_service.py              # 🚀 Distributed session management
+│   │   │   ├── mfa_service.py               # 🚀 Redis-backed OTP storage
+│   │   │   ├── oauth_service.py             # 🚀 Connection pooling
+│   │   │   ├── token_service.py             # 🚀 Stateless JWT, no DB lookups
+│   │   │   ├── session_service.py           # 🚀 Redis primary, DB async sync
+│   │   │   ├── password_service.py          # 🚀 Async hashing (Argon2)
+│   │   │   ├── recovery_service.py          # 🚀 Rate-limited, queued
+│   │   │   ├── device_trust_service.py      # 🚀 Bloom filters for checks
+│   │   │   # ——— IDENTITY SERVICES (Read-heavy optimization) ———
+│   │   │   ├── identity_service.py          # 🚀 Aggregate reads, batch writes
+│   │   │   ├── profile_service.py           # 🚀 Multi-layer cache (L1/L2)
+│   │   │   ├── verification_service.py      # 🚀 Async verification queue
+│   │   │   ├── biometric_service.py         # 🚀 GPU-accelerated matching
+│   │   │   ├── relationship_service.py      # 🚀 Graph DB queries
+│   │   │   # ——— DISCOVERY SERVICES (Event-driven) ———
+│   │   │   ├── discovery_service.py         # 🚀 Kafka/message queue
+│   │   │   ├── enrichment_service.py        # 🚀 Batch processing
+│   │   │   ├── indexing_service.py          # 🚀 Bulk indexing to ES
+│   │   │   ├── graph_service.py             # 🚀 Cached graph traversals
+│   │   │   # ——— AUDIT & COMPLIANCE SERVICES (Write-optimized) ———
+│   │   │   ├── audit_service.py             # 🚀 Async append-only writes
+│   │   │   ├── privacy_service.py           # 🚀 Cached policies
+│   │   │   ├── gdpr_service.py              # 🚀 Scheduled batch jobs
+│   │   │   ├── export_service.py            # 🚀 Background workers
+│   │   │   └── retention_service.py         # 🚀 Cron-based archival
+│   │   ├── validators/
+│   │   │   ├── __init__.py
+│   │   │   # 🚀 Fast-fail validation, minimal DB hits
+│   │   │   ├── email_validators.py
+│   │   │   ├── phone_validators.py
+│   │   │   ├── password_validators.py
+│   │   │   ├── username_validators.py
+│   │   │   ├── token_validators.py
+│   │   │   ├── mfa_validators.py
+│   │   │   ├── oauth_validators.py
+│   │   │   ├── identity_validators.py
+│   │   │   ├── profile_name_validators.py
+│   │   │   ├── profile_address_validators.py
+│   │   │   ├── profile_contact_validators.py
+│   │   │   ├── document_validators.py
+│   │   │   ├── biometric_validators.py
+│   │   │   ├── device_validators.py
+│   │   │   ├── fingerprint_validators.py
+│   │   │   ├── geo_validators.py
+│   │   │   ├── profile_engine_validators.py
+│   │   │   ├── profile_discovery_validators.py
+│   │   │   ├── data_source_validators.py
+│   │   │   ├── gdpr_validators.py
+│   │   │   ├── consent_validators.py
+│   │   │   └── privacy_validators.py
+│   │   ├── managers/
+│   │   │   ├── __init__.py
+│   │   │   # 🚀 Custom managers with optimized querysets
+│   │   │   ├── user_manager.py              # 🚀 Query hints, index usage
+│   │   │   ├── identity_manager.py          # 🚀 Shard-aware queries
+│   │   │   ├── profile_manager.py           # 🚀 Prefetch optimization
+│   │   │   ├── session_manager.py           # 🚀 Active-only queries
+│   │   │   ├── token_manager.py             # 🚀 Non-expired index scan
+│   │   │   ├── audit_manager.py             # 🚀 Time-range partitioning
+│   │   │   └── device_manager.py            # 🚀 Trust-scored filtering
+│   │   ├── tasks/
+│   │   │   ├── __init__.py
+│   │   │   # 🚀 Celery/distributed task queue
+│   │   │   ├── token_cleanup_tasks.py       # 🚀 Bulk delete expired
+│   │   │   ├── session_cleanup_tasks.py     # 🚀 TTL-based cleanup
+│   │   │   ├── failed_login_tasks.py        # 🚀 Aggregated processing
+│   │   │   ├── mfa_reminder_tasks.py        # 🚀 Batch notifications
+│   │   │   ├── profile_sync_tasks.py        # 🚀 Delta syncs only
+│   │   │   ├── verification_tasks.py        # 🚀 Priority queue
+│   │   │   ├── enrichment_tasks.py          # 🚀 Batch API calls
+│   │   │   ├── discovery_tasks.py           # 🚀 Parallel crawling
+│   │   │   ├── indexing_tasks.py            # 🚀 Bulk ES operations
+│   │   │   ├── graph_update_tasks.py        # 🚀 Incremental updates
+│   │   │   ├── audit_tasks.py               # 🚀 Async log shipping
+│   │   │   ├── retention_tasks.py           # 🚀 Scheduled archival
+│   │   │   ├── export_tasks.py              # 🚀 Streamed exports
+│   │   │   ├── deletion_tasks.py            # 🚀 Cascading soft deletes
+│   │   │   └── aggregate_tasks.py           # 🚀 Materialized view refresh
+│   │   └── admin/
+│   │       ├── __init__.py
+│   │       # 🚀 Read-only replicas for admin panel
+│   │       ├── users.py
+│   │       ├── identity.py
+│   │       ├── tokens.py
+│   │       ├── sessions.py
+│   │       ├── mfa.py
+│   │       ├── oauth.py
+│   │       ├── auth_attempts.py
+│   │       ├── profile.py
+│   │       ├── profile_details.py
+│   │       ├── documents.py
+│   │       ├── devices.py
+│   │       ├── trusted_devices.py
+│   │       ├── discovery_engine.py
+│   │       ├── data_sources.py
+│   │       ├── audit.py
+│   │       ├── gdpr.py
+│   │       └── privacy.py
+│   │
+│   ├── dispos/                       # Routing Layer
+│   │   ├── __init__.py
+│   │   ├── web_urls.py
+│   │   ├── api_urls.py
+│   │   └── api_v1_urls.py
+│   │
+│   ├── logics/                       # View Logic Only
+│   │   ├── __init__.py
+│   │   ├── web_views/
+│   │   │   ├── __init__.py
+│   │   │   ├── home.py                     # 🚀 Fragment caching
+│   │   │   ├── auth/
+│   │   │   │   ├── __init__.py
+│   │   │   │   ├── signup.py               # 🚀 Rate-limited
+│   │   │   │   ├── signin.py               # 🚀 Throttled, IP-tracked
+│   │   │   │   ├── signout.py              # 🚀 Session invalidation
+│   │   │   │   ├── mfa_setup.py            # 🚀 Async QR generation
+│   │   │   │   ├── mfa_verify.py           # 🚀 Redis OTP check
+│   │   │   │   ├── oauth_callback.py       # 🚀 State validation
+│   │   │   │   ├── password_reset.py       # 🚀 Token-based, rate-limited
+│   │   │   │   └── account_recovery.py     # 🚀 Multi-step verification
+│   │   │   ├── profile/
+│   │   │   │   ├── __init__.py
+│   │   │   │   ├── personal.py             # 🚀 Cached profile data
+│   │   │   │   ├── settings.py             # 🚀 Optimistic locking
+│   │   │   │   ├── preferences.py          # 🚀 Write-through cache
+│   │   │   │   ├── security.py             # 🚀 Real-time alerts
+│   │   │   │   ├── privacy.py              # 🚀 Cached policies
+│   │   │   │   ├── devices.py              # 🚀 Paginated, cached
+│   │   │   │   └── connected_accounts.py   # 🚀 Lazy-loaded
+│   │   │   └── identity/
+│   │   │       ├── __init__.py
+│   │   │       ├── dashboard.py            # 🚀 Aggregated widgets
+│   │   │       ├── discovery.py            # 🚀 Stream results
+│   │   │       ├── verification.py         # 🚀 Async processing
+│   │   │       └── data_export.py          # 🚀 Background job
+│   │   └── api_views/
+│   │       ├── __init__.py
+│   │       ├── v1/
+│   │       │   ├── __init__.py
+│   │       │   # 🚀 All endpoints: pagination, rate-limiting, caching
+│   │       │   ├── auth.py                 # 🚀 Stateless JWT
+│   │       │   ├── mfa.py                  # 🚀 Redis-backed
+│   │       │   ├── oauth.py                # 🚀 Cached tokens
+│   │       │   ├── tokens.py               # 🚀 No DB, JWT only
+│   │       │   ├── sessions.py             # 🚀 Redis primary
+│   │       │   ├── identity.py             # 🚀 Cached aggregates
+│   │       │   ├── profile.py              # 🚀 ETag caching
+│   │       │   ├── verification.py         # 🚀 Async jobs
+│   │       │   ├── documents.py            # 🚀 CDN URLs
+│   │       │   ├── devices.py              # 🚀 Bloom filters
+│   │       │   ├── trusted_devices.py      # 🚀 Score-based
+│   │       │   ├── security.py             # 🚀 Real-time
+│   │       │   ├── discovery.py            # 🚀 ES queries
+│   │       │   ├── search.py               # 🚀 Algolia/ES
+│   │       │   ├── graph.py                # 🚀 Neo4j cached
+│   │       │   ├── preferences.py          # 🚀 Write-through
+│   │       │   ├── privacy.py              # 🚀 Policy cache
+│   │       │   ├── notifications.py        # 🚀 Redis sorted sets
+│   │       │   ├── gdpr.py                 # 🚀 Async processing
+│   │       │   ├── data_export.py          # 🚀 Job queue
+│   │       │   ├── audit.py                # 🚀 Read replica
+│   │       │   └── home.py                 # 🚀 CDN cached
+│   │       └── health.py                   # 🚀 Lightweight checks
+│   │
+│   ├── engine/                       # Personal Identity Discovery Engine
+│   │   ├── __init__.py
+│   │   ├── apps.py
+│   │   ├── sources/
+│   │   │   ├── __init__.py
+│   │   │   # 🚀 Async, rate-limited, circuit-breaker pattern
+│   │   │   ├── web.py
+│   │   │   ├── news.py
+│   │   │   ├── social_media.py
+│   │   │   ├── public_records.py
+│   │   │   ├── professional.py
+│   │   │   ├── financial.py
+│   │   │   └── government.py
+│   │   ├── analyzers/
+│   │   │   ├── __init__.py
+│   │   │   # 🚀 Parallel processing, GPU acceleration
+│   │   │   ├── matcher.py
+│   │   │   ├── scorer.py
+│   │   │   ├── ranker.py
+│   │   │   ├── deduplicator.py
+│   │   │   ├── entity_resolver.py
+│   │   │   └── similarity_engine.py
+│   │   ├── pipelines/
+│   │   │   ├── __init__.py
+│   │   │   # 🚀 Event-driven, distributed processing
+│   │   │   ├── discovery_pipeline.py
+│   │   │   ├── enrichment_pipeline.py
+│   │   │   ├── verification_pipeline.py
+│   │   │   └── aggregation_pipeline.py
+│   │   ├── presenters/
+│   │   │   ├── __init__.py
+│   │   │   # 🚀 Pre-rendered, cached
+│   │   │   ├── encrypted_home_feed.py
+│   │   │   ├── feed_formatter.py
+│   │   │   ├── timeline_builder.py
+│   │   │   └── insights_generator.py
+│   │   ├── tasks/
+│   │   │   ├── __init__.py
+│   │   │   # 🚀 Priority queues, worker pools
+│   │   │   ├── discovery_tasks.py
+│   │   │   ├── indexing_tasks.py
+│   │   │   ├── refresh_tasks.py
+│   │   │   ├── crawl_tasks.py
+│   │   │   └── alert_tasks.py
+│   │   ├── ml/
+│   │   │   ├── __init__.py
+│   │   │   # 🚀 GPU clusters, model serving
+│   │   │   ├── models/
+│   │   │   ├── training.py
+│   │   │   ├── inference.py
+│   │   │   └── features.py
+│   │   └── utils/
+│   │       ├── __init__.py
+│   │       ├── data_cleaner.py
+│   │       ├── url_parser.py
+│   │       ├── text_processor.py
+│   │       └── graph_builder.py
+│   │
+│   ├── notify/                       # Notification System
+│   │   ├── __init__.py
+│   │   ├── apps.py
+│   │   ├── services.py               # 🚀 Async, batched
+│   │   ├── dispatchers.py            # 🚀 Priority queues
+│   │   ├── channels/
+│   │   │   ├── __init__.py
+│   │   │   ├── email_channel.py      # 🚀 Transactional service
+│   │   │   ├── sms_channel.py        # 🚀 Provider pooling
+│   │   │   ├── push_channel.py       # 🚀 FCM/APNs batching
+│   │   │   └── in_app_channel.py     # 🚀 WebSocket/SSE
+│   │   ├── templates/
+│   │   │   ├── __init__.py
+│   │   │   ├── notification_templates.py
+│   │   │   └── template_renderer.py  # 🚀 Pre-compiled
+│   │   └── tasks/
+│   │       ├── __init__.py
+│   │       └── notification_tasks.py # 🚀 Bulk sending
+│   │
+│   └── kobutor/                      # Communication Layer
+│       ├── __init__.py
+│       ├── apps.py
+│       ├── emails/
+│       │   ├── __init__.py
+│       │   # 🚀 Template caching, CDN assets
+│       │   ├── welcome_email.py
+│       │   ├── verification_email.py
+│       │   ├── password_reset.py
+│       │   ├── mfa_code_email.py
+│       │   ├── security_alert_email.py
+│       │   ├── new_device_email.py
+│       │   └── identity_alert_email.py
+│       ├── sms/
+│       │   ├── __init__.py
+│       │   # 🚀 Provider failover, queuing
+│       │   ├── welcome_sms.py
+│       │   ├── verification_sms.py
+│       │   ├── password_reset_sms.py
+│       │   └── otp_sms.py
+│       ├── services/
+│       │   ├── __init__.py
+│       │   ├── email_service.py      # 🚀 Connection pooling
+│       │   ├── sms_service.py        # 🚀 Rate-limited
+│       │   ├── secure_link.py        # 🚀 Signed URLs
+│       │   └── template_service.py   # 🚀 Cached renders
+│       ├── tasks/
+│       │   ├── __init__.py
+│       │   └── send_tasks.py         # 🚀 Priority-based
+│       ├── providers/
+│       │   ├── __init__.py
+│       │   # 🚀 Circuit breakers, retries
+│       │   ├── sendgrid_provider.py
+│       │   ├── twilio_provider.py
+│       │   └── ses_provider.py
+│       └── models/
+│           ├── __init__.py
+│           └── message_log.py        # 🚀 Partitioned by date
+│
+├── common/                           # Cross-Cutting Concerns
+│   ├── __init__.py
+│   ├── constants.py
+│   ├── enums.py
+│   ├── exceptions.py
+│   ├── auth/
+│   │   ├── __init__.py
+│   │   ├── jwt_handler.py               # 🚀 Stateless, no DB
+│   │   ├── permissions.py               # 🚀 Cached policies
+│   │   ├── password_utils.py            # 🚀 Async hashing
+│   │   ├── decorators.py                # 🚀 Cache-aware
+│   │   ├── mfa_utils.py                 # 🚀 TOTP/HOTP
+│   │   ├── oauth_utils.py               # 🚀 Token caching
+│   │   └── biometric_utils.py           # 🚀 Hash comparison
+│   ├── cache/
+│   │   ├── __init__.py
+│   │   ├── redis_client.py              # 🚀 Connection pool
+│   │   ├── cache_utils.py               # 🚀 Multi-layer (L1/L2)
+│   │   ├── cache_keys.py                # 🚀 Namespaced keys
+│   │   ├── session_cache.py             # 🚀 Sticky sessions
+│   │   └── distributed_lock.py          # 🚀 Redlock algorithm
+│   ├── security/
+│   │   ├── __init__.py
+│   │   ├── csrf.py                      # 🚀 Double-submit cookie
+│   │   ├── rate_limiter.py              # 🚀 Token bucket/sliding window
+│   │   ├── sanitizers.py                # 🚀 Fast validation
+│   │   ├── device_fingerprint.py        # 🚀 Hash-based
+│   │   ├── ip_tracker.py                # 🚀             # Session caching
+│   ├── security/
+│   │   ├── __init__.py
+│   │   ├── csrf.py
+│   │   ├── rate_limiter.py
+│   │   ├── sanitizers.py
+│   │   ├── device_fingerprint.py        # Device fingerprinting
+│   │   ├── ip_tracker.py                # IP tracking
+│   │   ├── geo_locator.py               # Geolocation
+│   │   ├── threat_detector.py           # Threat detection
+│   │   └── crypto/
+│   │       ├── __init__.py
+│   │       ├── envelope.py              # Envelope encryption
+│   │       ├── key_derivation.py        # Key derivation (PBKDF2, Argon2)
+│   │       ├── signatures.py            # Digital signatures
+│   │       ├── integrity.py             # Data integrity checks
+│   │       ├── encryption.py            # AES encryption
+│   │       └── hashing.py               # Secure hashing
+│   ├── middleware/
+│   │   ├── __init__.py
+│   │   ├── auth_middleware.py
+│   │   ├── logging_middleware.py
+│   │   ├── security_headers.py
+│   │   ├── rate_limit_middleware.py
+│   │   └── request_id_middleware.py
+│   ├── observability/
+│   │   ├── __init__.py
+│   │   ├── logger.py
+│   │   ├── metrics.py
+│   │   ├── tracing.py
+│   │   └── error_reporter.py
+│   ├── health/
+│   │   ├── __init__.py
+│   │   ├── checks.py
+│   │   └── endpoints.py
+│   ├── utils/
+│   │   ├── __init__.py
+│   │   ├── datetime_utils.py
+│   │   ├── string_utils.py
+│   │   ├── validators.py
+│   │   └── helpers.py
+│   └── tasks/
+│       ├── __init__.py
+│       └── common_tasks.py
+│
+├── messaging/
+│   ├── __init__.py
+│   ├── producers.py
+│   ├── consumers.py
+│   └── events/
+│       ├── __init__.py
+│       ├── user_events.py
+│       └── system_events.py
+│
+├── client/
+│   ├── package.json
+│   ├── webpack.config.js
+│   ├── tsconfig.json
+│   ├── crypto/
+│   │   ├── keygen.ts                    # Client-side key generation
+│   │   ├── encrypt.ts                   # Client-side encryption
+│   │   ├── decrypt.ts                   # Client-side decryption
+│   │   ├── utils.ts                     # Crypto utilities
+│   │   ├── biometric.ts                 # Biometric handling
+│   │   └── webauthn.ts                  # WebAuthn implementation
+│   ├── js/
+│   │   ├── main.js
+│   │   ├── signin.js
+│   │   ├── signup.js
+│   │   ├── profile.js
+│   │   ├── mfa.js
+│   │   ├── oauth.js
+│   │   ├── device-trust.js
+│   │   ├── identity-dashboard.js
+│   │   └── security.js
+│   ├── components/
+│   │   └── (if using frontend framework)
+│   └── styles/
+│       ├── main.css
+│       ├── auth.css
+│       ├── profile.css
+│       └── identity.css
+│
+├── templates/
+│   ├── base.html
+│   ├── home/
+│   │   ├── index.html
+│   │   ├── about.html
+│   │   └── dashboard.html
+│   ├── auth/
+│   │   ├── signup.html
+│   │   ├── signin.html
+│   │   ├── signout.html
+│   │   ├── mfa_setup.html
+│   │   ├── mfa_verify.html
+│   │   ├── oauth_connect.html
+│   │   ├── password_reset.html
+│   │   ├── password_reset_confirm.html
+│   │   ├── verify_email.html
+│   │   └── account_recovery.html
+│   ├── profile/
+│   │   ├── edit.html
+│   │   ├── view.html
+│   │   ├── settings.html
+│   │   ├── security.html
+│   │   ├── privacy.html
+│   │   ├── devices.html
+│   │   ├── connected_accounts.html
+│   │   └── verification.html
+│   ├── identity/
+│   │   ├── dashboard.html
+│   │   ├── discovery.html
+│   │   ├── timeline.html
+│   │   ├── insights.html
+│   │   └── data_export.html
+│   ├── emails/
+│   │   ├── base_email.html
+│   │   ├── verification_email.html
+│   │   ├── welcome_email.html
+│   │   ├── password_reset_email.html
+│   │   ├── mfa_code_email.html
+│   │   ├── security_alert_email.html
+│   │   ├── new_device_email.html
+│   │   └── identity_alert_email.html
+│   ├── errors/
+│   │   ├── 404.html
+│   │   ├── 500.html
+│   │   ├── 403.html
+│   │   └── 429.html
+│   └── components/
+│       ├── navbar.html
+│       ├── footer.html
+│       ├── alerts.html
+│       ├── identity_card.html
+│       └── security_badge.html
+│
+├── assets/
+│   ├── css/
+│   │   ├── main.css
+│   │   ├── auth.css
+│   │   └── profile.css
+│   ├── js/
+│   │   ├── main.js
+│   │   └── utils.js
+│   └── images/
+│       ├── logo.png
+│       └── favicon.ico
+│
+├── static/
+│   └── (collected static files)
+│
+├── media/
+│   ├── profile_pics/
+│   ├── company_pics/
+│   └── uploads/
+│
+├── logs/
+│   ├── django.log
+│   ├── celery.log
+│   ├── security.log
+│   └── error.log
+│
+├── tests/
+│   ├── __init__.py
+│   ├── conftest.py
+│   ├── pytest.ini
+│   ├── factories/
+│   │   ├── __init__.py
+│   │   ├── user_factory.py
+│   │   ├── profile_factory.py
+│   │   └── identity_factory.py
+│   ├── fixtures/
+│   │   ├── __init__.py
+│   │   ├── users.json
+│   │   └── profiles.json
+│   ├── mocks/
+│   │   ├── __init__.py
+│   │   ├── email_mock.py
+│   │   └── external_api_mock.py
+│   ├── unit/
+│   │   ├── __init__.py
+│   │   ├── test_models/
+│   │   ├── test_serializers/
+│   │   ├── test_services/
+│   │   └── test_validators/
+│   ├── integration/
+│   │   ├── __init__.py
+│   │   ├── test_auth_flow.py
+│   │   ├── test_profile_flow.py
+│   │   └── test_api_endpoints.py
+│   ├── e2e/
+│   │   ├── __init__.py
+│   │   ├── test_signup_journey.py
+│   │   └── test_profile_journey.py
+│   └── load/
+│       ├── __init__.py
+│       └── locustfile.py
+│
+├── scripts/
+│   ├── __init__.py
+│   ├── bootstrap.py
+│   ├── seed_data.py
+│   ├── maintenance.py
+│   ├── migration_helpers.py
+│   ├── backup.sh
+│   ├── restore.sh
+│   └── deploy.sh
+│
+├── migrations/
+│   └── (custom migration scripts if needed)
+│
+├── monitoring/
+│   ├── grafana/
+│   │   └── dashboards/
+│   ├── prometheus/
+│   │   └── alerts/
+│   └── elk/
+│       └── logstash/
+│
+└── docs/
+    ├── README.md
+    ├── architecture.md
+    ├── security.md
+    ├── api.md
+    ├── deployment.md
+    ├── onboarding.md
+    ├── testing.md
+    ├── changelog.md
+    ├── runbook.md
+    ├── contributing.md
+    ├── authentication/
+    │   ├── overview.md
+    │   ├── mfa.md
+    │   ├── oauth.md
+    │   ├── jwt.md
+    │   ├── session-management.md
+    │   └── password-policy.md
+    ├── identity/
+    │   ├── overview.md
+    │   ├── discovery-engine.md
+    │   ├── verification.md
+    │   ├── privacy.md
+    │   └── data-model.md
+    ├── compliance/
+    │   ├── gdpr.md
+    │   ├── data-retention.md
+    │   └── audit-logging.md
+    └── api_reference/
+        ├── authentication.md
+        ├── users.md
+        ├── profiles.md
+        ├── identity.md
+        ├── devices.md
+        ├── discovery.md
+        └── gdpr.md

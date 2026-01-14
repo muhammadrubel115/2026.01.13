@@ -1,0 +1,107 @@
+# Base requirements (for test environment compatibility)
+-r base.txt
+
+# Testing Framework
+pytest>=7.4.0
+pytest-django>=4.5.0
+pytest-cov>=4.1.0
+pytest-asyncio>=0.21.0
+pytest-mock>=3.11.0
+pytest-benchmark>=4.0.0
+pytest-xdist>=3.3.0
+
+# Test Utilities
+factory-boy>=3.3.0
+faker>=22.0.0
+model-bakery>=1.12.0
+
+# Test Coverage
+coverage>=7.3.0
+pytest-django-queries>=1.3.0
+
+# Mocking
+responses>=0.23.0
+mock>=5.0.0
+freezegun>=1.2.0
+mocket>=3.10.0
+
+# Test Assertions
+sure>=2.0.0
+assertpy>=1.1.0
+hamcrest>=2.0.0
+
+# Test Data Generation
+hypothesis>=6.80.0
+hypothesis-datetime>=0.1.0
+
+# Test Database
+pytest-postgresql>=4.1.0
+pytest-mysql>=2.0.0
+
+# Test Isolation
+pytest-isort>=3.0.0
+pytest-black>=0.3.0
+pytest-flake8>=1.1.0
+
+# Test Performance
+pytest-benchmark>=4.0.0
+memory-profiler>=0.60.0
+
+# Test Security
+bandit>=1.7.0
+safety>=2.4.0
+
+# Test Coverage Visualization
+coverage-badge>=1.1.0
+
+# Load Testing (for test environments)
+locust>=2.15.0
+artillery>=2.0.0  # Node.js based, but useful for reference
+
+# API Testing
+requests-mock>=1.10.0
+aioresponses>=0.7.0
+
+# Database Testing
+django-test-migrations>=1.3.0
+django-testing>=0.4.0
+
+# Snapshot Testing
+snapshottest>=0.6.0
+
+# Property-based Testing
+hypothesis-django>=6.80.0
+
+# Test Fixtures
+pytest-factoryboy>=2.6.0
+pytest-freezegun>=0.4.2
+
+# Test Reporting
+pytest-html>=4.1.0
+pytest-metadata>=3.0.0
+allure-pytest>=2.13.0
+
+# Async Testing
+pytest-asyncio>=0.21.0
+trio>=0.22.0
+
+# Test Utilities
+parameterized>=0.9.0
+testfixtures>=7.1.0
+
+# Performance Testing
+pytest-profiling>=1.7.0
+py-spy>=0.3.0
+
+# Type Checking in Tests
+pytest-mypy>=0.10.0
+mypy>=1.5.0
+
+# Integration Testing
+selenium>=4.11.0
+playwright>=1.35.0
+
+# Test Configuration
+pytest-django>=4.5.0
+django-webtest>=1.9.10
+webtest>=3.0.0
